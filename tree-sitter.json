@@ -1,0 +1,28 @@
+{
+  "$schema": "https://tree-sitter.github.io/tree-sitter/assets/schemas/config.schema.json",
+  "grammars": [
+    {
+      "name": "norg_meta",
+      "camelcase": "NorgMeta",
+      "title": "Norg metadata",
+      "scope": "document.norg_meta",
+      "path": ".",
+      "file-types": ["norg_meta"],
+      "highlights": "queries/highlights.scm",
+      "injection-regex": "^norg_meta$"
+    }
+  ],
+  "metadata": {
+    "version": "0.1.0",
+    "license": "MIT",
+    "description": "Neorg document metadata grammar for tree-sitter",
+    "authors": [
+      {
+        "name": "Neorg"
+      }
+    ],
+    "links": {
+      "repository": "https://github.com/grammar-grove/tree-sitter-norg-meta"
+    }
+  }
+}

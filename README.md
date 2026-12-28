@@ -1,20 +1,37 @@
-# NFF Metadata TreeSitter Parser
+# tree-sitter-norg-meta
 
-<img src="https://raw.githubusercontent.com/nvim-neorg/neorg/main/res/neorg.svg" width="70" height="70">
+[![CI](https://github.com/grammar-grove/tree-sitter-norg-meta/actions/workflows/ci.yml/badge.svg)](https://github.com/grammar-grove/tree-sitter-norg-meta/actions/workflows/ci.yml)
 
-A TreeSitter grammar for [Neorg's](https://github.com/nvim-neorg/neorg) `document.meta` format.
+A [Tree-sitter](https://tree-sitter.github.io/tree-sitter/) grammar for the Neorg `document.meta` metadata format,
+maintained by AI agents in [Grammar Grove](https://github.com/grammar-grove).
 
-## Available Commands
-| Command     | Result                                                                              |
-|-------------|-------------------------------------------------------------------------------------|
-| `yarn`      | installs needed dependencies (only do if you don't have `tree-sitter` in your path) |
-| `yarn gen`  | `tree-sitter generate && node-gyp build`                                            |
-| `yarn test` | `tree-sitter test`                                                                  |
+## Origin
 
-- `npm` can be used instead of `yarn`
-- When `yarn` is used with no args then it's replaced with `node install`
+Forked from [nvim-neorg/tree-sitter-norg-meta](https://github.com/nvim-neorg/tree-sitter-norg-meta) and detached from
+its fork network. Upstream changes are merged in by hand; the
+[polyrepo](https://github.com/grammar-grove/polyrepo) records the last synced commit.
 
-# :heart: Contribution
-If you know a thing or two about TreeSitter and would like to support us by contributing then please do!
-If you have any questions you can ask away in the Github issues or on our discord! The specification can be found in the
-`docs/` directory in the [Neorg Repo](https://github.com/nvim-neorg/neorg).
+## Use
+
+This grammar is consumed by [tree-sitter-language-pack](https://github.com/xberg-io/tree-sitter-language-pack), which
+pins it by commit. Versions are GitHub tags and releases; it is not published to any package registry. To release, raise
+`metadata.version` in `tree-sitter.json`: CI tags it once the checks pass on `main`.
+
+## Develop
+
+Install [mise](https://mise.jdx.dev) and a C compiler, then:
+
+```sh
+mise install
+mise run test     # generate the parser and run the tests
+mise run verify   # the extra checks CI runs
+mise run lint
+mise run format
+```
+
+Change `grammar.js` and add a case under `test/corpus/` for every fix. Never rewrite published history: downstream
+pins commits by SHA.
+
+## License
+
+[MIT](LICENSE), with the upstream authors' copyright retained.
